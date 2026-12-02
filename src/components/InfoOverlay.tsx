@@ -15,8 +15,16 @@ interface Role {
 const ROLES: Role[] = [
     {
         company: 'VK',
+        title: 'Team Lead',
+        period: 'Nov 2026 — Present',
+        highlights: [
+            'Developing the internal streaming data management platform.',
+        ],
+    },
+    {
+        company: 'VK',
         title: 'Go Engineer',
-        period: 'Nov 2025 — Present',
+        period: 'Nov 2025 — Oct 2026',
         highlights: [
             'Streaming replication & big-data processing from Kafka and YT at >5M RPS.',
             'Authored a high-throughput Kafka→Kafka replicator with Exactly-Once guarantees — 9× faster than MirrorMaker 2 on identical hardware.',
@@ -28,6 +36,7 @@ const ROLES: Role[] = [
         period: 'Nov 2023 — Nov 2025',
         highlights: [
             'Led a feature team: decomposed work, ran planning, demoed results to stakeholders.',
+            'Mentored new engineers through onboarding, regular 1:1s, progressively more complex tasks, and code reviews.',
             'Cut monolith response time ~20% by migrating every table from custom to native indexes — unblocked the microservices migration.',
             'Built a type-safe YDB query builder — 3× faster than Squirrel, adopted across teams.',
             'Designed two greenfield microservices end-to-end: domain boundaries, contracts, schemas, stack choice.',
@@ -73,7 +82,7 @@ const PROJECTS: Project[] = [
 const SKILLS: { label: string; items: string[] }[] = [
     { label: 'Languages', items: ['Go', 'Python', 'C++', 'TypeScript'] },
     { label: 'Distributed', items: ['Kafka', 'Temporal', 'gRPC'] },
-    { label: 'Data', items: ['YDB', 'PostgreSQL'] },
+    { label: 'Data', items: ['YDB', 'PostgreSQL', 'MongoDB'] },
     { label: 'DevOps', items: ['Kubernetes', 'Helm', 'Terraform', 'Docker', 'GitHub Actions'] },
 ];
 
@@ -157,7 +166,7 @@ export const InfoOverlay: FunctionComponent<InfoOverlayProps> = ({ open, onClose
                             Pankevich George
                         </h2>
                         <p className="text-sm opacity-70 mt-1 uppercase tracking-wider">
-                            Go Engineer · Moscow
+                            Go Engineer / Team Lead · Moscow
                         </p>
                     </div>
                     <button
@@ -172,8 +181,9 @@ export const InfoOverlay: FunctionComponent<InfoOverlayProps> = ({ open, onClose
                 </div>
 
                 <p className="text-base leading-relaxed opacity-90 max-w-lg">
-                    I build high-throughput distributed systems in Go. Currently at VK on streaming
-                    replication for Kafka and YT (5M+ RPS); previously led backend work at Yandex on
+                    I build high-throughput distributed systems in Go. Since November 2026, I lead a team
+                    at VK developing the internal streaming data management platform. Previously, I worked
+                    on Kafka and YT replication (5M+ RPS) at VK and led backend work at Yandex on
                     monolith-to-microservices migration, observability, and internal libraries.
                 </p>
 
@@ -181,7 +191,7 @@ export const InfoOverlay: FunctionComponent<InfoOverlayProps> = ({ open, onClose
                     <h3 className="uppercase text-xs tracking-[0.2em] opacity-60 mb-4">Experience</h3>
                     <ul className="space-y-7">
                         {ROLES.map((role) => (
-                            <li key={role.company}>
+                            <li key={`${role.company}-${role.title}`}>
                                 <div className="flex items-baseline justify-between gap-4">
                                     <p className="text-lg">
                                         <span className="font-normal">{role.company}</span>

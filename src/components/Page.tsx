@@ -516,7 +516,7 @@ const Page: FunctionComponent = () => {
                             © Pankevich George, {year}
                         </span>
                         <span className="uppercase font-normal text-[10px] sm:text-xs opacity-50 text-center pointer-events-auto select-none">
-                            Currently · Go Engineer at VK · Moscow
+                            Currently · Team Lead at VK · Moscow
                         </span>
                     </footer>
                 </div>

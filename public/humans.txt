@@ -2,7 +2,7 @@
 
 Name: Pankevich George
 Alias: appxpy
-Role: Software Engineer (Go)
+Role: Go Engineer / Team Lead
 Contact: me [at] appxpy.com
 Telegram: t.me/appxpy
 GitHub: github.com/appxpy
